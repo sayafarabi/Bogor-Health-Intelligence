@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bogor Health Intelligence - WebGIS distribusi dan aksesibilitas fasilitas kesehatan Kota Bogor.">
+  <title>Bogor Health Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Bogor Health Intelligence">
+        <span class="brand-mark"><span class="brand-cross"></span></span>
+        <span class="brand-copy"><strong>BOGOR<span>HI</span></strong><small>HEALTH INTELLIGENCE</small></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span class="nav-icon">▦</span> Dashboard</a>
+        <a class="nav-link" href="#peta" data-page="peta"><span class="nav-icon">⌖</span> Peta Interaktif</a>
+        <div class="nav-section">ANALISIS SPASIAL</div>
+        <a class="nav-link" href="#distribusi" data-page="distribusi"><span class="nav-icon">◉</span> Distribusi Fasilitas</a>
+        <a class="nav-link" href="#kepadatan" data-page="kepadatan"><span class="nav-icon">▤</span> Kepadatan Penduduk</a>
+        <a class="nav-link" href="#jangkauan" data-page="jangkauan"><span class="nav-icon">◎</span> Jangkauan Layanan</a>
+        <a class="nav-link" href="#aksesibilitas" data-page="aksesibilitas"><span class="nav-icon">⌁</span> Aksesibilitas</a>
+        <a class="nav-link" href="#prioritas" data-page="prioritas"><span class="nav-icon">◇</span> Wilayah Prioritas</a>
+        <div class="nav-section">INFORMASI</div>
+        <a class="nav-link" href="#metodologi" data-page="metodologi"><span class="nav-icon">ⓘ</span> Metodologi</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="data-status"><span class="status-dot"></span><div><strong>Data belum dimuat</strong><small>Menunggu hasil analisis QGIS</small></div></div>
+        <div class="sidebar-foot">GEOSPATIAL INTELLIGENCE<br><span>PROJECT · KOTA BOGOR</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="menuToggle" aria-label="Buka menu">☰</button>
+          <div><div class="breadcrumb">WORKSPACE <span>/</span> <b id="breadcrumbCurrent">DASHBOARD</b></div><h1 id="pageTitle">Dashboard</h1></div>
+        </div>
+        <div class="topbar-right">
+          <span class="city-chip"><span>⌖</span> Kota Bogor, Jawa Barat</span>
+          <div class="profile-avatar">BHI</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-dashboard">
+          <div class="hero">
+            <div class="hero-copy"><div class="eyebrow"><span></span> GEOSPATIAL INTELLIGENCE PLATFORM</div>
+              <h2>Memahami akses layanan<br><em>kesehatan Kota Bogor.</em></h2>
+              <p>Platform analisis spasial untuk mengeksplorasi distribusi fasilitas kesehatan, jangkauan layanan, dan wilayah yang membutuhkan perhatian lebih.</p>
+              <a class="primary-btn" href="#peta" data-page="peta">Jelajahi peta <span>↗</span></a>
+            </div>
+            <div class="hero-graphic" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="geo-core"><span>+</span></div><div class="geo-node node-a"></div><div class="geo-node node-b"></div><div class="geo-node node-c"></div><div class="geo-line line-a"></div><div class="geo-line line-b"></div></div>
+            <div class="hero-index">01 <span>/</span> 06<br><small>KECAMATAN</small></div>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow dark">OVERVIEW</div><h3>Ringkasan wilayah</h3></div><span class="muted-note">Angka akan tersedia setelah data analisis dimuat.</span></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span>Total fasilitas kesehatan</span><span class="stat-symbol green">＋</span></div><strong>—</strong><small>Belum ada data tervalidasi</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Kecamatan dianalisis</span><span class="stat-symbol blue">⌖</span></div><strong>06</strong><small>Wilayah administratif Kota Bogor</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Area terjangkau</span><span class="stat-symbol orange">◎</span></div><strong>—</strong><small>Menunggu hasil analisis buffer</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Wilayah prioritas</span><span class="stat-symbol red">◇</span></div><strong>—</strong><small>Menunggu hasil pemodelan GEOINT</small></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel map-preview-panel"><div class="panel-head"><div><div class="eyebrow dark">SPATIAL OVERVIEW</div><h3>Peta wilayah studi</h3></div><a href="#peta" data-page="peta" class="text-link">Buka peta ↗</a></div><div id="dashboardMap" class="map-preview"></div><div class="map-caption"><span><i class="legend-dot"></i> Basemap OpenStreetMap</span><span>Koordinat pusat wilayah studi</span></div></article>
+            <article class="panel insight-panel"><div class="panel-head"><div><div class="eyebrow dark">ANALYTICAL MODULES</div><h3>Komponen analisis</h3></div></div>
+              <a class="module-row" href="#distribusi" data-page="distribusi"><span class="module-icon mint">◉</span><span><b>Distribusi fasilitas</b><small>Pola persebaran fasilitas kesehatan</small></span><span class="arrow">↗</span></a>
+              <a class="module-row" href="#jangkauan" data-page="jangkauan"><span class="module-icon amber">◎</span><span><b>Jangkauan layanan</b><small>Analisis buffer 500, 1.000, 2.000 m</small></span><span class="arrow">↗</span></a>
+              <a class="module-row" href="#aksesibilitas" data-page="aksesibilitas"><span class="module-icon blue-bg">⌁</span><span><b>Aksesibilitas jaringan</b><small>Jarak berbasis jaringan jalan</small></span><span class="arrow">↗</span></a>
+              <a class="module-row" href="#prioritas" data-page="prioritas"><span class="module-icon rose">◇</span><span><b>Wilayah prioritas</b><small>Skor indikator geospasial</small></span><span class="arrow">↗</span></a>
+            </article>
+          </div>
+          <div class="notice"><span class="notice-icon">i</span><div><b>Status pengembangan</b><p>Antarmuka dan struktur halaman sudah disiapkan. Hasil analisis belum ditampilkan karena file output QGIS (GeoPackage/GeoJSON) belum dimasukkan ke folder <code>data</code>.</p></div></div>
+        </section>
+
+        <section class="page" id="page-peta">
+          <div class="page-intro"><div><div class="eyebrow dark">MAP EXPLORER</div><h2>Peta Interaktif</h2><p>Eksplorasi lokasi fasilitas kesehatan dan layer hasil analisis spasial.</p></div><span class="data-pill"><i></i> DATA BELUM DIMUAT</span></div>
+          <div class="map-workspace"><aside class="map-controls"><h3>Layer peta</h3><p class="control-subtitle">Aktifkan atau nonaktifkan layer.</p>
+            <label class="layer-toggle"><input type="checkbox" id="layerKecamatan" checked><span class="toggle-ui"></span><span><b>Batas kecamatan</b><small>Administrasi wilayah</small></span></label>
+            <label class="layer-toggle"><input type="checkbox" id="layerFaskes"><span class="toggle-ui"></span><span><b>Fasilitas kesehatan</b><small>Lokasi titik fasilitas</small></span></label>
+            <label class="layer-toggle"><input type="checkbox" id="layerBuffer"><span class="toggle-ui"></span><span><b>Buffer layanan</b><small>Radius jangkauan</small></span></label>
+            <label class="layer-toggle"><input type="checkbox" id="layerPriority"><span class="toggle-ui"></span><span><b>Wilayah prioritas</b><small>Hasil skor GEOINT</small></span></label>
+            <div class="control-divider"></div><label class="field-label" for="facilityFilter">Jenis fasilitas</label><select id="facilityFilter"><option value="all">Semua jenis</option><option>Rumah Sakit</option><option>Puskesmas</option><option>Klinik</option><option>Praktik Dokter</option></select>
+            <div class="map-legend"><b>Legenda</b><span><i class="legend-square boundary"></i> Batas administrasi</span><span><i class="legend-circle hospital"></i> Rumah sakit</span><span><i class="legend-circle clinic"></i> Puskesmas / klinik</span></div>
+          </aside><div class="map-main"><div id="mainMap"></div><div class="map-hint">Pilih layer untuk menampilkan informasi spasial.</div></div></div>
+        </section>
+
+        <section class="page" id="page-distribusi">
+          <div class="page-intro"><div><div class="eyebrow dark">SPATIAL PATTERN</div><h2>Distribusi Fasilitas</h2><p>Melihat sebaran dan komposisi fasilitas kesehatan di enam kecamatan Kota Bogor.</p></div></div>
+          <div class="empty-analysis"><div class="empty-art">◉</div><h3>Data distribusi belum tersedia</h3><p>Halaman ini akan menampilkan peta sebaran fasilitas, jumlah per jenis, dan rekapitulasi per kecamatan setelah layer <code>faskes</code> tersedia.</p><span>Menunggu data: <b>faskes.geojson</b> dan <b>kecamatan.geojson</b></span></div>
+        </section>
+
+        <section class="page" id="page-kepadatan">
+          <div class="page-intro"><div><div class="eyebrow dark">POPULATION CONTEXT</div><h2>Kepadatan Penduduk</h2><p>Konteks kependudukan sebagai salah satu komponen kebutuhan layanan kesehatan.</p></div></div>
+          <div class="empty-analysis"><div class="empty-art">▤</div><h3>Data kepadatan belum tersedia</h3><p>Visualisasi kepadatan dan ringkasan penduduk per kecamatan akan dihubungkan dengan hasil olahan QGIS. Angka tidak ditampilkan sebelum sumber dan hasilnya diverifikasi.</p><span>Menunggu data: <b>kepadatan.geojson</b> atau tabel kependudukan tervalidasi.</span></div>
+        </section>
+
+        <section class="page" id="page-jangkauan">
+          <div class="page-intro"><div><div class="eyebrow dark">SERVICE COVERAGE</div><h2>Jangkauan Layanan</h2><p>Evaluasi cakupan spasial fasilitas menggunakan analisis buffer.</p></div></div>
+          <div class="analysis-cards"><article class="analysis-card"><span>RADIUS 01</span><b>500 m</b><small>Jangkauan dekat</small></article><article class="analysis-card"><span>RADIUS 02</span><b>1.000 m</b><small>Jangkauan menengah</small></article><article class="analysis-card"><span>RADIUS 03</span><b>2.000 m</b><small>Jangkauan luas</small></article></div>
+          <div class="empty-analysis compact"><div class="empty-art">◎</div><h3>Hasil buffer belum tersedia</h3><p>Layer buffer dan overlay permukiman akan ditampilkan setelah ekspor data QGIS.</p><span>Menunggu data: <b>buffer_faskes.geojson</b> dan <b>overlay_permukiman.geojson</b>.</span></div>
+        </section>
+
+        <section class="page" id="page-aksesibilitas">
+          <div class="page-intro"><div><div class="eyebrow dark">NETWORK ANALYSIS</div><h2>Aksesibilitas</h2><p>Analisis kedekatan fasilitas kesehatan berdasarkan jaringan jalan.</p></div></div>
+          <div class="notice warning"><span class="notice-icon">!</span><div><b>Catatan interpretasi</b><p>Jarak jaringan jalan tidak sama dengan waktu tempuh. Interpretasi waktu perjalanan membutuhkan asumsi kecepatan atau data lalu lintas tambahan.</p></div></div>
+          <div class="empty-analysis"><div class="empty-art">⌁</div><h3>Hasil jaringan belum tersedia</h3><p>Rute atau jarak jaringan, kedekatan fasilitas, dan ringkasan aksesibilitas akan ditampilkan dari hasil analisis QGIS.</p><span>Menunggu data: <b>aksesibilitas_jalan.geojson</b> dan <b>proximity_grid.geojson</b>.</span></div>
+        </section>
+
+        <section class="page" id="page-prioritas">
+          <div class="page-intro"><div><div class="eyebrow dark">GEOSPATIAL INTELLIGENCE</div><h2>Wilayah Prioritas</h2><p>Identifikasi area berdasarkan kombinasi indikator spasial dan kependudukan.</p></div></div>
+          <div class="priority-formula"><div><small>MODEL PENILAIAN</small><h3>Skor prioritas GEOINT</h3><p>Rancangan bobot yang tercantum pada skrip analisis.</p></div><div class="weight-list"><span><b>40%</b> Akses jaringan jalan</span><span><b>35%</b> Jumlah penduduk</span><span><b>25%</b> Jarak ke rumah sakit</span></div></div>
+          <div class="notice warning"><span class="notice-icon">!</span><div><b>Bobot merupakan asumsi model</b><p>Skor dan kelas prioritas perlu dijelaskan sebagai indikator berbasis bobot, bukan keputusan definitif tentang kualitas pelayanan kesehatan.</p></div></div>
+          <div class="empty-analysis compact"><div class="empty-art">◇</div><h3>Peta prioritas belum tersedia</h3><p>Kelas rendah, sedang, dan tinggi akan ditampilkan setelah data hasil pemodelan dimuat.</p><span>Menunggu data: <b>geoint_prioritas.geojson</b>.</span></div>
+        </section>
+
+        <section class="page" id="page-metodologi">
+          <div class="page-intro"><div><div class="eyebrow dark">PROJECT DOCUMENTATION</div><h2>Metodologi</h2><p>Ringkasan alur pengolahan data dan batasan interpretasi.</p></div></div>
+          <div class="method-grid"><article class="method-card"><span>01</span><h3>Pengumpulan data</h3><p>Data fasilitas kesehatan, batas administrasi, jaringan jalan, permukiman, dan data penduduk.</p></article><article class="method-card"><span>02</span><h3>Pra-pemrosesan</h3><p>Pemeriksaan geometri, penyamaan sistem koordinat, dan penyiapan layer analisis.</p></article><article class="method-card"><span>03</span><h3>Analisis spasial</h3><p>Distribusi, buffer, overlay, proximity, dan analisis jarak jaringan jalan.</p></article><article class="method-card"><span>04</span><h3>Pemodelan prioritas</h3><p>Kombinasi indikator yang dinormalisasi dan diberi bobot untuk menghasilkan kelas prioritas.</p></article></div>
+          <div class="notice"><span class="notice-icon">i</span><div><b>Batasan analisis yang perlu dicantumkan</b><p>Kelengkapan data OpenStreetMap, estimasi distribusi penduduk pada grid, asumsi jaringan jalan, serta bobot dan ambang klasifikasi dapat memengaruhi hasil. Hasil perlu divalidasi sebelum digunakan untuk rekomendasi kebijakan.</p></div></div>
+        </section>
+        <footer class="site-footer"><span>BOGOR HEALTH INTELLIGENCE</span><span>WEBGIS · KOTA BOGOR, JAWA BARAT</span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
